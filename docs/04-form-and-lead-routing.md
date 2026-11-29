@@ -17,6 +17,7 @@ O formulario antigo tambem exibe sucesso sem verificar corretamente se o webhook
 | E-mail | Sim | Validacao de formato |
 | Endereco ou cidade | Sim | Coletar apenas o necessario para o orcamento |
 | Tipo de servico | Sim | Lista dos servicos confirmados |
+| Data preferencial | Nao | Disponibilidade sera confirmada pela empresa |
 | Metragem aproximada | Nao | Numero positivo |
 | Observacoes | Nao | Texto com limite de tamanho |
 | Consentimento | Sim | Aviso curto sobre contato e privacidade |
@@ -31,15 +32,18 @@ Ronald confirmou que os pedidos eram recebidos por e-mail e que nao havia histor
 2. Navegador valida os campos basicos.
 3. Servidor valida novamente, aplica antispam e limite de envios.
 4. Servidor envia o orcamento por um provedor de e-mail configurado em conta controlada pelo proprietario.
-5. Durante homologacao, notificacoes e CTAs de telefone usam `+1 (863) 317-0165`.
-6. Site mostra sucesso somente quando o provedor confirma o aceite.
-7. Em caso de falha, o site informa o erro e oferece telefone como alternativa.
+5. Depois da confirmacao do e-mail, o servidor envia os mesmos dados ao WhatsApp administrativo quando a integracao da Meta estiver configurada.
+6. Durante homologacao, notificacoes e CTAs de telefone usam `+1 (863) 317-0165`.
+7. Site mostra sucesso quando o e-mail e aceito. Uma falha isolada do WhatsApp e registrada no servidor sem pedir que o visitante envie um lead duplicado.
+8. Em caso de falha do e-mail, o site informa o erro e oferece telefone como alternativa.
 
 ## WhatsApp
 
-O WhatsApp pode existir como CTA separado. Enviar todos os campos do formulario por um link de WhatsApp nao e a recomendacao inicial, pois exporia dados pessoais na URL e dependeria de uma acao manual do visitante.
+A notificacao automatica usa a WhatsApp Business Platform (Cloud API) no servidor. Os dados pessoais nao sao colocados em uma URL nem expostos no navegador.
 
-Se Ronald confirmar que usava WhatsApp por meio do CRM, a automacao podera ser recriada posteriormente em uma conta que ele controle.
+O envio depende de uma conta da Meta, um numero remetente habilitado, token de acesso, numero administrativo destinatario e um modelo de mensagem aprovado. O modelo `new_quote_request` deve usar nove parametros posicionais, nesta ordem: nome, telefone, e-mail, endereco, servico, data preferencial, metragem, observacoes e ID da solicitacao.
+
+Se a notificacao do WhatsApp falhar depois que o e-mail ja foi entregue, o visitante continua recebendo sucesso. O erro fica registrado no log da hospedagem para evitar que um novo envio gere leads duplicados.
 
 ## Ambientes
 

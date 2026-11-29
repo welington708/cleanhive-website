@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 import { z } from "zod";
+import { sendWhatsAppQuoteNotification } from "@/lib/whatsapp";
 
 export const runtime = "nodejs";
 
@@ -95,6 +96,25 @@ export async function POST(request: NextRequest) {
       text: lines.join("\n"),
       html: `<div style="margin:0;background:#f1f5f9;padding:32px 16px;font-family:Arial,sans-serif;line-height:1.6;color:#1a1a2e"><div style="max-width:680px;margin:0 auto;overflow:hidden;border-radius:18px;background:#ffffff;box-shadow:0 10px 30px rgba(15,23,42,.10)"><div style="background:#004961;padding:26px 30px"><p style="margin:0 0 6px;color:#eab75e;font-size:12px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase">Clean Hive Company</p><h1 style="margin:0;color:#ffffff;font-size:26px;line-height:1.25">Nova solicitação de cotação</h1></div><div style="padding:28px 30px"><div style="margin-bottom:24px;border-left:4px solid #eab75e;border-radius:8px;background:#fff8e8;padding:16px 18px"><p style="margin:0;color:#1a1a2e;font-size:16px"><strong>Olá!</strong> Uma nova solicitação de cotação acaba de chegar pelo site da Clean Hive Company. <strong>Entre em contato com o cliente o quanto antes.</strong></p></div><h2 style="margin:0 0 14px;color:#004961;font-size:19px">Dados do cliente</h2><table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;border:1px solid #e5e7eb;border-radius:10px;border-collapse:separate;border-spacing:0;overflow:hidden">${emailRows}</table><p style="margin:24px 0 0;color:#64748b;font-size:12px">ID da solicitação: ${requestId}</p></div></div></div>`,
     });
+
+    try {
+      const whatsapp = await sendWhatsAppQuoteNotification({
+        requestId,
+        name: quote.name,
+        phone: quote.phone,
+        email: quote.email,
+        location: quote.location,
+        service: quote.service,
+        preferredDate: preferredDateLabel,
+        squareFeet: squareFeetLabel,
+        notes: quote.notes || "Nenhuma",
+      });
+      if (!whatsapp.sent) console.info(`WhatsApp notification skipped (${requestId}): not configured.`);
+    } catch (error) {
+      // The email has already been delivered. Do not ask the visitor to resubmit and create a duplicate lead.
+      console.error(`WhatsApp notification failed (${requestId})`, error instanceof Error ? error.message : "Unknown error");
+    }
+
     return NextResponse.json({ message: "Thanks! We received your request and will be in touch soon." });
   } catch (error) {
     console.error(`Quote email failed (${requestId})`, error instanceof Error ? error.message : "Unknown error");

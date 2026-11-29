@@ -9,7 +9,7 @@
 - Trocar para `+1 (407) 867-8938` somente depois da homologacao.
 - Receber orcamentos inicialmente por um fluxo controlado pelo projeto, sem depender do webhook da antiga agencia.
 - Ronald confirmou que os pedidos chegavam por e-mail e que nao possuia historico de leads no CRM.
-- A primeira versao enviara os pedidos por e-mail; CRM e WhatsApp ficam fora do escopo inicial.
+- O e-mail permanece como canal principal. Uma notificacao opcional pelo WhatsApp foi preparada para a futura hospedagem na Vercel e sera ativada somente depois da configuracao da Meta e da aprovacao do modelo de mensagem.
 - Trabalhar primeiro na documentacao e depois evoluir o site em etapas.
 - Nao publicar nesta fase.
 
