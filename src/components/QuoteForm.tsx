@@ -26,6 +26,7 @@ export function QuoteForm({
 }) {
   const [state, setState] = useState<FormState>("idle");
   const [message, setMessage] = useState("");
+  const [whatsAppUrl, setWhatsAppUrl] = useState<string | null>(null);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -40,6 +41,7 @@ export function QuoteForm({
 
     setState("sending");
     setMessage("");
+    setWhatsAppUrl(null);
     const payload = Object.fromEntries(new FormData(form).entries());
 
     if (process.env.NEXT_PUBLIC_STATIC_PREVIEW === "true") {
@@ -75,6 +77,7 @@ export function QuoteForm({
         }
         setState("success");
         setMessage(result.message || "Thanks! We received your request and will be in touch soon.");
+        setWhatsAppUrl(buildWhatsAppUrl(payload));
         form.reset();
       } catch (error) {
         setState("error");
@@ -93,6 +96,7 @@ export function QuoteForm({
       if (!response.ok) throw new Error(result.message || "We couldn't send your request.");
       setState("success");
       setMessage(result.message || "Thanks! We received your request and will be in touch soon.");
+      setWhatsAppUrl(buildWhatsAppUrl(payload));
       form.reset();
     } catch (error) {
       setState("error");
@@ -155,11 +159,42 @@ export function QuoteForm({
         {message && (
           <div role="status" className={`rounded-xl px-4 py-3 text-sm ${state === "success" ? "bg-emerald-50 text-emerald-800" : state === "preview" ? "bg-sky-50 text-sky-900" : "bg-red-50 text-red-800"}`}>
             {message} {state === "error" && <> You can also call <a className="font-bold underline" href={`tel:${siteConfig.testPhoneHref}`}>{siteConfig.testPhoneDisplay}</a>.</>}
+            {state === "success" && whatsAppUrl && (
+              <a
+                className="mt-3 flex min-h-11 w-full items-center justify-center rounded-xl bg-[#25D366] px-4 py-2.5 text-center font-bold text-[#073b1c] transition hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#128C7E]"
+                href={whatsAppUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Send a Copy on WhatsApp
+              </a>
+            )}
           </div>
         )}
       </form>
     </div>
   );
+}
+
+function buildWhatsAppUrl(payload: Record<string, FormDataEntryValue>) {
+  const value = (name: string, fallback = "Not provided") => {
+    const field = payload[name];
+    return typeof field === "string" && field.trim() ? field.trim() : fallback;
+  };
+  const message = [
+    "New quote request — Clean Hive Company",
+    "",
+    `Name: ${value("name")}`,
+    `Phone: ${value("phone")}`,
+    `Email: ${value("email")}`,
+    `Property address: ${value("location")}`,
+    `Service: ${value("service")}`,
+    `Preferred cleaning date: ${formatPreferredDate(payload.preferredDate)}`,
+    `Approximate square footage: ${value("squareFeet")}`,
+    `Notes: ${value("notes")}`,
+  ].join("\n");
+  const recipient = siteConfig.testPhoneHref.replace(/\D/g, "");
+  return `https://wa.me/${recipient}?text=${encodeURIComponent(message)}`;
 }
 
 function formatPreferredDate(value: FormDataEntryValue | undefined) {

@@ -39,6 +39,8 @@ Ronald confirmou que os pedidos eram recebidos por e-mail e que nao havia histor
 
 ## WhatsApp
 
+A versao de homologacao oferece uma opcao sem API: depois que o e-mail e aceito, o visitante pode abrir o WhatsApp com uma copia dos dados ja preenchida. O envio depende de o visitante tocar no botao e confirmar a mensagem. O destinatario usa o numero de teste durante a homologacao.
+
 A notificacao automatica usa a WhatsApp Business Platform (Cloud API) no servidor. Os dados pessoais nao sao colocados em uma URL nem expostos no navegador.
 
 O envio depende de uma conta da Meta, um numero remetente habilitado, token de acesso, numero administrativo destinatario e um modelo de mensagem aprovado. O modelo `new_quote_request` deve usar nove parametros posicionais, nesta ordem: nome, telefone, e-mail, endereco, servico, data preferencial, metragem, observacoes e ID da solicitacao.
