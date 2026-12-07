@@ -37,7 +37,7 @@ Essa proposta sera validada antes de instalar dependencias ou iniciar a aplicaca
 - Criar endpoint no servidor.
 - Configurar ambiente de teste.
 - Adicionar validacao, antispam, limite de envios e estados de erro/sucesso.
-- Testar recebimento usando `+1 (863) 317-0165` quando aplicavel.
+- Testar recebimento usando o numero oficial `+1 (407) 867-8938` quando aplicavel.
 
 ### Fase 4 - SEO, qualidade e homologacao
 
@@ -48,7 +48,7 @@ Essa proposta sera validada antes de instalar dependencias ou iniciar a aplicaca
 
 ### Fase 5 - Lancamento
 
-- Trocar telefone de teste por `+1 (407) 867-8938`.
+- Confirmar o telefone oficial `+1 (407) 867-8938` em todos os pontos de contato.
 - Confirmar e-mail, horario, servicos, cidades, avaliacoes e links sociais.
 - Verificar que nao existem chaves ou dados de teste publicados.
 - Conectar dominio, HTTPS, analytics e Search Console.
@@ -56,8 +56,8 @@ Essa proposta sera validada antes de instalar dependencias ou iniciar a aplicaca
 
 ## Checklist obrigatorio antes da publicacao
 
-- [ ] Telefone definitivo aparece em todas as paginas e metadados.
-- [ ] Numero `+1 (863) 317-0165` nao aparece na versao de producao.
+- [x] Telefone definitivo aparece em todas as paginas e metadados.
+- [x] Numero pessoal de teste nao aparece na versao de producao.
 - [ ] Formulario entrega e-mail real em teste de sucesso.
 - [ ] Falha do provedor nao mostra sucesso falso.
 - [ ] Horario comercial foi confirmado.

@@ -23,8 +23,7 @@ Reconstruir o site institucional da CleanHive em uma infraestrutura controlada p
 
 | Uso | Contato | Status |
 | --- | --- | --- |
-| Testes e homologacao | `+1 (863) 317-0165` | Temporario; nao publicar como contato oficial |
-| Telefone da empresa | `+1 (407) 867-8938` | Definitivo apos homologacao |
+| Telefone da empresa | `+1 (407) 867-8938` | Confirmado para publicacao |
 | E-mail de orcamentos | `cleanhivecompany@gmail.com` | Confirmado no documento mestre; testar antes do lancamento |
 | Endereco divulgado | `448 Lake Bridge Ln, Apopka, FL 32704` | Nao afirmar atendimento presencial |
 

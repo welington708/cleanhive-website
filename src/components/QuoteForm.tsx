@@ -158,7 +158,7 @@ export function QuoteForm({
 
         {message && (
           <div role="status" className={`rounded-xl px-4 py-3 text-sm ${state === "success" ? "bg-emerald-50 text-emerald-800" : state === "preview" ? "bg-sky-50 text-sky-900" : "bg-red-50 text-red-800"}`}>
-            {message} {state === "error" && <> You can also call <a className="font-bold underline" href={`tel:${siteConfig.testPhoneHref}`}>{siteConfig.testPhoneDisplay}</a>.</>}
+            {message} {state === "error" && <> You can also call <a className="font-bold underline" href={`tel:${siteConfig.phoneHref}`}>{siteConfig.phoneDisplay}</a>.</>}
             {state === "success" && whatsAppUrl && (
               <a
                 className="mt-3 flex min-h-11 w-full items-center justify-center rounded-xl bg-[#25D366] px-4 py-2.5 text-center font-bold text-[#073b1c] transition hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#128C7E]"
@@ -193,7 +193,7 @@ function buildWhatsAppUrl(payload: Record<string, FormDataEntryValue>) {
     `Approximate square footage: ${value("squareFeet")}`,
     `Notes: ${value("notes")}`,
   ].join("\n");
-  const recipient = siteConfig.testPhoneHref.replace(/\D/g, "");
+  const recipient = siteConfig.phoneHref.replace(/\D/g, "");
   return `https://wa.me/${recipient}?text=${encodeURIComponent(message)}`;
 }
 

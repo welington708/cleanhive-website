@@ -7,11 +7,8 @@ Projeto local para reconstruir o site da CleanHive sob controle do proprietario.
 - Fase: documentacao e validacao de requisitos.
 - Publicacao: nenhuma.
 - Dominio: pendente.
-- Telefone temporario para testes: `+1 (863) 317-0165`.
-- Telefone definitivo da empresa: `+1 (407) 867-8938`.
-- E-mail previsto para receber orcamentos: `cleanhivecompany@gmail.com`.
-
-O numero temporario deve ser usado apenas em ambientes de desenvolvimento e homologacao. Antes da publicacao, todos os contatos devem ser revisados conforme o checklist em `docs/05-implementation-plan.md`.
+- Telefone oficial: `+1 (407) 867-8938`.
+- E-mail oficial para receber orcamentos: `cleanhivecompany@gmail.com`.
 
 ## Como este projeto sera construido
 

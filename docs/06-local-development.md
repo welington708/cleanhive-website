@@ -40,7 +40,7 @@ WHATSAPP_TEMPLATE_LANGUAGE=pt_BR
 - `SMTP_HOST`, porta e seguranca sao fornecidos pelo provedor de e-mail.
 - `SMTP_USER` e `SMTP_PASS` sao credenciais de envio, preferencialmente especificas para o aplicativo.
 - `QUOTE_FROM_EMAIL` precisa ser aceito pelo provedor como remetente.
-- `QUOTE_TO_EMAIL` e a caixa que recebera os pedidos. Durante os testes, usar uma caixa do responsavel pelo projeto; trocar para `cleanhivecompany@gmail.com` somente no lancamento.
+- `QUOTE_TO_EMAIL` e a caixa que recebera os pedidos. Usar `cleanhivecompany@gmail.com` na configuracao oficial.
 - Nunca enviar a senha pelo chat, salvar no repositorio ou colocar no navegador.
 
 As variaveis `WHATSAPP_*` sao opcionais durante o desenvolvimento. Para ativa-las:
@@ -77,7 +77,7 @@ Depois de alterar `.env.local`, reiniciar o servidor local.
 - Dados invalidos retornam erro sem enviar e-mail.
 - Um campo invisivel bloqueia bots simples.
 - O endpoint limita tentativas repetidas durante a execucao local.
-- Se o SMTP nao estiver configurado, o visitante recebe uma mensagem clara e o telefone de teste e oferecido.
+- Se o SMTP nao estiver configurado, o visitante recebe uma mensagem clara e o telefone oficial e oferecido.
 - A mensagem de sucesso aparece somente depois que o servidor de e-mail aceita o envio.
 - Quando o WhatsApp esta configurado, os mesmos dados sao enviados ao numero administrativo depois do e-mail.
 - Se somente o WhatsApp falhar, o erro aparece nos logs, mas o visitante nao e instruido a reenviar um pedido que ja chegou por e-mail.

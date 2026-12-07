@@ -5,9 +5,8 @@ export const siteConfig = {
   shortName: "CleanHive",
   description:
     "Reliable home and business cleaning across Central Florida.",
-  testPhoneDisplay: "+1 (863) 317-0165",
-  testPhoneHref: "+18633170165",
-  productionPhoneDisplay: "+1 (407) 867-8938",
+  phoneDisplay: "+1 (407) 867-8938",
+  phoneHref: "+14078678938",
   email: "cleanhivecompany@gmail.com",
   address: "448 Lake Bridge Ln, Apopka, FL 32704",
   googleReviewsUrl:

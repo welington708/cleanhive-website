@@ -49,8 +49,8 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <a className="button-gold hidden md:inline-flex" href={`tel:${siteConfig.testPhoneHref}`}>
-            Call {siteConfig.testPhoneDisplay}
+          <a className="button-gold hidden md:inline-flex" href={`tel:${siteConfig.phoneHref}`}>
+            Call {siteConfig.phoneDisplay}
           </a>
           <button
             type="button"
@@ -83,8 +83,8 @@ export function Header() {
                 </Link>
               );
             })}
-            <a className="button-gold mt-5 justify-center" href={`tel:${siteConfig.testPhoneHref}`}>
-              Call {siteConfig.testPhoneDisplay}
+            <a className="button-gold mt-5 justify-center" href={`tel:${siteConfig.phoneHref}`}>
+              Call {siteConfig.phoneDisplay}
             </a>
           </div>
         </nav>

@@ -23,8 +23,7 @@ export default function ContactPage() {
               <div className="mt-7 space-y-5">
                 <div className="card p-7">
                   <p className="eyebrow">Phone</p>
-                  <a className="mt-2 block text-2xl font-bold text-brand" href={`tel:${siteConfig.testPhoneHref}`}>{siteConfig.testPhoneDisplay}</a>
-                  <p className="mt-2 text-sm text-slate-500">Temporary test number. We&apos;ll add the business line before launch.</p>
+                  <a className="mt-2 block text-2xl font-bold text-brand" href={`tel:${siteConfig.phoneHref}`}>{siteConfig.phoneDisplay}</a>
                 </div>
                 <div className="card p-7">
                   <p className="eyebrow">Email</p>

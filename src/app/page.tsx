@@ -10,14 +10,13 @@ export default function HomePage() {
       <section className="brand-pattern overflow-hidden bg-brand text-white">
         <div className="page-shell grid items-start gap-10 py-10 lg:grid-cols-[1.08fr_.92fr] lg:py-14">
           <div className="lg:pt-5">
-            <div className="inline-flex rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm font-semibold text-white/80">Excellent on Google · {siteConfig.testPhoneDisplay} · Serving Central Florida</div>
+            <div className="inline-flex rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm font-semibold text-white/80">Excellent on Google · {siteConfig.phoneDisplay} · Serving Central Florida</div>
             <h1 className="mt-6 text-5xl font-bold leading-[1.04] tracking-tight md:text-7xl">Florida&apos;s Most Trusted <span className="text-gold">Cleaning Service</span></h1>
             <p className="mt-6 max-w-2xl text-lg leading-8 text-white/75">Let us handle the cleaning so you can enjoy a fresh, comfortable space.</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link className="button-gold" href="/services">Our Services</Link>
-              <a className="button-outline" href={`tel:${siteConfig.testPhoneHref}`}>Call Now</a>
+              <a className="button-outline" href={`tel:${siteConfig.phoneHref}`}>Call Now</a>
             </div>
-            <p className="mt-4 text-xs text-white/50">Test phone number. We&apos;ll replace it with the business line before launch.</p>
           </div>
           <div id="quote-form"><QuoteForm compact title="Get a Free Quote" description="Tell us what you need, and we&apos;ll take it from there." buttonLabel="Get My Free Quote" /></div>
         </div>

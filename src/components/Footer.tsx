@@ -13,7 +13,7 @@ export function Footer() {
             Reliable home and business cleaning across Central Florida.
           </p>
           <div className="mt-6 space-y-4 text-sm text-white/85">
-            <div className="flex items-start gap-3"><PhoneIcon className="mt-0.5 h-5 w-5 shrink-0 text-gold" /><p><a className="hover:text-gold" href={`tel:${siteConfig.testPhoneHref}`}>{siteConfig.testPhoneDisplay}</a> <span className="text-gold">· test number</span></p></div>
+            <div className="flex items-start gap-3"><PhoneIcon className="mt-0.5 h-5 w-5 shrink-0 text-gold" /><p><a className="hover:text-gold" href={`tel:${siteConfig.phoneHref}`}>{siteConfig.phoneDisplay}</a></p></div>
             <div className="flex items-start gap-3"><MailIcon className="mt-0.5 h-5 w-5 shrink-0 text-gold" /><a className="break-all hover:text-gold" href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a></div>
             <div className="flex items-start gap-3"><MapPinIcon className="mt-0.5 h-5 w-5 shrink-0 text-gold" /><div><p>{siteConfig.address}</p><p className="mt-1 text-white/55">Business address only. Please contact us before stopping by.</p></div></div>
           </div>
